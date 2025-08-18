@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Events</title>
+</head>
+<body onload="pageloaded()">
+    <h1>JS Event Handling</h1>
+
+    <h2>1. OnClick Event</h2>
+    <button onclick="clicked()">Click</button>
+
+    <h2>2. OnMouseHover Event</h2>
+    <div id = "hover" onmouseover="hoverIn()" onmouseout="hoverOut()">Hover</div>
+
+    <h2>3. OnChange Event</h2>
+    <select id = "colourselect" onchange="changecolour()">
+        <option value="">Select a Colour</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="orange">Orange</option>
+    </select>
+
+    <h2>4. OnSubmit Event</h2>
+    <form action="" id = "form" onsubmit="return_validateform()">
+        <input type = "text" name = "name" id = "name" placeholder="Enter Your Name">
+        <button type="submit">Submit</button>
+    </form>
+    
+</body>
+
+<script>
+    function pageloaded(){
+        alert('Page loaded Successfully')
+    }
+
+    function clicked(){
+        alert('Button Clicked')
+    }
+
+    function hoverIn(){
+        document.getElementById("hover").style.backgroundColor  = "red";  
+        document.getElementById("hover").innerText = "Mouse Over";
+    }
+
+     function hoverOut(){
+        document.getElementById("hover").style.backgroundColor  = "orange";  
+    }
+
+    function changecolour() {
+        let colour  = document.getElementById("colourselect").value;
+        if(colour) {
+            document.body.style.backgroundColor = colour;
+        }
+    }
+</script>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Backgrounf Colour</title>
+</head>
+<body>
+    <button id = "btn">Change Colour</button>
+    <br>
+    <br>
+    <input type="text" id = "name" placeholder="Enter Your Name">
+    <h2 id = "preview"></h2>
+    <br>
+    <button id = "inc">+</button>
+    <span id  = "count">0</span>
+    <button id = "dec">-</button>
+    
+</body>
+<script>
+    document.getElementById("btn").addEventListener("click",
+        function(){
+            document.body.style.backgroundColor = "#"+Math.floor(Math.random()*16777215).toString(16);
+        }
+    )
+
+    document.getElementById("name").addEventListener("keyup",
+        function(){
+            document.getElementById("preview").innerText  ="Welcome " + this.value;
+        }
+    )
+
+    let count = 0;
+    document.getElementById("inc").addEventListener("click",
+        function() {
+            count++;
+            document.getElementById("count").innerText = count;
+        }
+    )
+
+    document.getElementById("dec").addEventListener("click",
+        function(){
+            count--;
+            document.getElementById("count").innerText = count;
+        }
+    )
+</script>
+</html>
